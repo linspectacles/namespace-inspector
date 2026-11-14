@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "linspectacles-namespace-inspector",
+  "name": "Namespace Inspector",
+  "version": "0.0.13",
+  "author": "brunonlinespace",
+  "editor": "brunonlinespace",
+  "publisher": "brunonlinespace",
+  "organization_id": "linspectacles",
+  "organization_url": "https://github.com/linspectacles/",
+  "repository": "https://github.com/linspectacles/namespace-inspector",
+  "order": 47,
+  "entrypoint": "namespace_inspector/applet.py",
+  "factory": "create_applet",
+  "standalone": "standalone.py",
+  "description": "Read-only Linux namespace identity and process-membership inspection through procfs and nsfs.",
+  "platforms": [
+    "linux"
+  ],
+  "read_only": true
+}
