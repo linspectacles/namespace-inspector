@@ -4,7 +4,7 @@
 
 Namespace Inspector is a read-only Linux namespace identity and process-membership browser built directly on procfs namespace references and nsfs relationship ioctls.
 
-Current release: **0.0.13**
+Current release: **0.0.14**
 
 Repository: <https://github.com/linspectacles/namespace-inspector>
 

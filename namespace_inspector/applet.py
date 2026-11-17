@@ -29,7 +29,7 @@ from .namespace_data import (
 
 APPLET_ID = "linspectacles-namespace-inspector"
 APPLET_NAME = "Namespace Inspector"
-APPLET_VERSION = "0.0.13"
+APPLET_VERSION = "0.0.14"
 APPLET_AUTHOR = "brunonlinespace"
 APPLET_EDITOR = "brunonlinespace"
 APPLET_PUBLISHER = "brunonlinespace"
@@ -249,7 +249,7 @@ class NamespaceOptionsDialog(QDialog):
         inventory_row.addStretch(1); al.addLayout(inventory_row)
         inventory_note = QLabel("Namespaces shows distinct namespace identities visible through accessible processes; Processes shows each accessible process and its namespaces. Ctrl+I switches between inventories without rescanning.")
         inventory_note.setWordWrap(True); al.addWidget(inventory_note)
-        shortcuts = QLabel("Shortcuts: F3 shows/hides Metadata Details; Ctrl+L toggles Horizontal/Vertical; Ctrl+I changes inventory; Ctrl+/ opens Options; Shift+F5 refreshes the shared snapshot.")
+        shortcuts = QLabel("Shortcuts: F3 shows/hides Metadata Details; F4 opens Members for the selected namespace; Ctrl+L toggles Horizontal/Vertical; Ctrl+I changes inventory; Ctrl+/ opens Options; Shift+F5 refreshes the shared snapshot.")
         shortcuts.setWordWrap(True); al.addWidget(shortcuts); al.addStretch(1)
         QShortcut(QKeySequence("Ctrl+I"), self, activated=self._cycle_inventory)
         tabs.addTab(configuration,"Configuration")
@@ -352,6 +352,7 @@ class NamespaceInspectorTab(QWidget):
 
     def _setup_shortcuts(self):
         QShortcut(QKeySequence("F3"), self, activated=self.toggle_details)
+        QShortcut(QKeySequence("F4"), self, activated=self.show_members)
         QShortcut(QKeySequence("Ctrl+L"), self, activated=self.toggle_orientation)
         QShortcut(QKeySequence("Ctrl+I"), self, activated=self.cycle_inventory)
         QShortcut(QKeySequence("Ctrl+/"), self, activated=self.show_options)
