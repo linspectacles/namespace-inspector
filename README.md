@@ -4,21 +4,21 @@
 
 Namespace Inspector is a read-only Linux namespace identity and process-membership browser built directly on procfs namespace references and nsfs relationship ioctls.
 
-Current release: **0.0.14**
+Current release: **0.1.5**
 
 Repository: <https://github.com/linspectacles/namespace-inspector>
 
 <p align="center">
-  <a href="https://github.com/brunonlinespace/brunonlinespace/blob/main/linspectacles/namespace-inspector.png">
+  <a href="https://github.com/linspectacles/linspectacles/blob/main/screenshots/applets/namespace-inspector.png">
     <img
-      src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/linspectacles/namespace-inspector.png"
+      src="https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/applets/namespace-inspector.png"
       alt="Namespace Inspector screenshot"
       width="900"
     >
   </a>
 </p>
 
-## What Namespace Inspector is
+## Overview
 
 Namespace Inspector shows the namespace identities that can be discovered from **currently accessible processes** and the inverse relationship from processes back to their namespaces.
 
@@ -53,7 +53,7 @@ The inverse view shows accessible processes and their current namespace identiti
 
 **Members…** does not rescan the system. It presents the complete visible process-member list for the selected namespace from the already-collected snapshot.
 
-## Data sources
+## Data sources and acquisition
 
 Primary discovery uses:
 
@@ -64,11 +64,11 @@ Primary discovery uses:
 
 Selected-namespace relationship metadata may use read-only nsfs `NS_GET_PARENT` and `NS_GET_USERNS` ioctls where supported.
 
-## Interface and export
+## Interface
 
-The two main inventories have search/filtering, sortable/configurable columns and Metadata Details. Refresh rebuilds the common namespace/process snapshot. Options provides Appearance, Sources, Export and About.
+The two main inventories have search/filtering, sortable/configurable columns and Metadata Details. Refresh rebuilds the common namespace/process snapshot. Options provides Configuration, Sources, Export and About.
 
-## Read-only guarantees
+## Read-only and scope boundaries
 
 Namespace Inspector never calls `setns()` or `unshare()`, never enters another namespace, and has no privileged or mutating path.
 
@@ -80,6 +80,8 @@ Namespace Inspector never calls `setns()` or `unshare()`, never enters another n
 | Toggle Horizontal / Vertical details layout | `Ctrl+L` |
 | Refresh active inventory / snapshot | `Shift+F5` |
 | Options | `Ctrl+/` |
+| Show selected namespace members (Namespaces inventory) | `F4` |
+| Cycle inventory (main interface and Options dialog) | `Ctrl+I` |
 
 The in-application interface remains authoritative for context-specific actions that do not have a global shortcut.
 
@@ -92,6 +94,8 @@ The current source is directly runnable on Linux. Runtime requirements are delib
 - Linux with procfs namespace references; nsfs relationship metadata is optional and depends on kernel support/access.
 
 A local virtual environment is a straightforward way to run the applet without installing its Python GUI dependency into the system Python environment:
+
+The standalone launcher imports the `linspectacles_namespace_inspector` package. If your extracted source folder has a different name (for example, `namespace-inspector-main` after downloading from GitHub), rename it to `linspectacles_namespace_inspector` first. Run the following commands from its parent directory:
 
 ```bash
 python3 -m venv .venv
@@ -121,22 +125,23 @@ The applet source is contained in:
 ```text
 linspectacles_namespace_inspector/
 ├── __init__.py
-├── standalone.py
-├── LICENSE
 ├── applet.json
+├── LICENSE
 ├── README.md
+├── standalone.py
 └── namespace_inspector/
-    ├── applet.py
+    ├── __init__.py
     ├── _support.py
-    ├── namespace_data.py
-    └── icon.png
+    ├── applet.py
+    ├── icon.png
+    └── namespace_data.py
 ```
 
 `applet.json` provides the LinSpectacles applet identity and entrypoint metadata, while `create_applet()` in `applet.py` provides the host-loadable widget factory. `standalone.py` launches the same applet as an independent window.
 
 ## Configuration
 
-UI preferences are stored through Qt `QSettings` under the `brunonlinespace` organisation and the applet’s application name. The exact persisted presentation fields depend on the applet, but are limited to UI/inspection presentation state such as view/filter choices, columns, sorting, splitter/layout state and Metadata Details where implemented.
+UI preferences are stored through Qt `QSettings` under the `brunonlinespace` organisation and the applet’s application name. Namespace Inspector saves the selected inventory, per-inventory column widths, visibility and sorting, splitter sizes for each layout, and Metadata Details visibility and layout.
 
 The applet does not use configuration persistence as a path to modify the inspected Linux subsystem.
 
@@ -152,6 +157,7 @@ GNU General Public License v3.0 or later. See [`LICENSE`](LICENSE).
 
 - LinSpectacles organisation: <https://github.com/linspectacles/>
 - LinSpectacles Hub: <https://github.com/linspectacles/linspectacles-hub>
+- LinSpectacles Fedora COPR: <https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/>
 - Repository: <https://github.com/linspectacles/namespace-inspector>
 - Issues: <https://github.com/linspectacles/namespace-inspector/issues>
 

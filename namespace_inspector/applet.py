@@ -29,7 +29,7 @@ from .namespace_data import (
 
 APPLET_ID = "linspectacles-namespace-inspector"
 APPLET_NAME = "Namespace Inspector"
-APPLET_VERSION = "0.0.14"
+APPLET_VERSION = "0.1.5"
 APPLET_AUTHOR = "brunonlinespace"
 APPLET_EDITOR = "brunonlinespace"
 APPLET_PUBLISHER = "brunonlinespace"
